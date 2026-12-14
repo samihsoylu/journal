@@ -1,0 +1,15 @@
+# Only send application files to the image builder.
+**
+!LICENSE
+!.env.example
+!composer.json
+!composer.lock
+!cli-config.php
+!migrations.json
+!bin/**
+!config/**
+!private/**
+!public/**
+!ci/docker/docker-entrypoint.sh
+private/cache
+**/.DS_Store
