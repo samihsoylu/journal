@@ -265,8 +265,8 @@ function main(bool $skipBuild) : void
             }
         }
         $version = trim(run(['docker', 'run', '--rm', '--entrypoint', 'php', $candidate, '-r', 'echo PHP_VERSION;']));
-        ensure(version_compare($version, '8.5.12', '>='), 'The candidate needs PHP 8.5.12 or newer to include the critical PHP security fixes');
-        echo 'Candidate PHP ' . $version . " includes the required security fixes\n";
+        ensure(version_compare($version, '8.5.13', '>='), 'The candidate needs PHP 8.5.13 or newer');
+        echo 'Candidate PHP ' . $version . " meets the minimum version\n";
         run(['docker', 'network', 'create', $network]);
         $networkCreated = true;
         $sql = static fn (string $statement) => trim(run([

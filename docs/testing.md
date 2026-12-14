@@ -85,7 +85,7 @@ To exercise MariaDB, use
 after removing only this disposable test project. Never use the teardown command
 against development or production Compose files.
 
-CI runs the suite on patched PHP 8.5 (at least 8.5.12) with MySQL 5.7/8.0 and
+CI runs the suite on patched PHP 8.5 (at least 8.5.13) with MySQL 5.7/8.0 and
 MariaDB 10.4/10.11. It also runs
 `php ci/verify-install-upgrade.php` to build the image, verify fresh startup,
 and rehearse a v1.5.1 upgrade using original-code-generated synthetic data.

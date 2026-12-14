@@ -2,8 +2,8 @@
 
 This platform update keeps the v1 database and encryption format. It does not
 require a new database, new accounts, password resets, or re-encryption. Upgrade
-the runtime to PHP 8.5.12 or newer with the ZIP extension and install the committed Composer lockfile. PHP 8.5.12 includes the critical October 2026 security fixes. Existing PHP
-7/8.0–8.4 runtimes cannot execute this version.
+the runtime to PHP 8.5.13 or newer with the ZIP extension and install the
+committed Composer lockfile. PHP 8.5.13 includes the November security fixes.
 
 The automated database checks cover MySQL 5.7/8.0 and MariaDB 10.4/10.11. Rehearse separately
 if you run another database version. The older engines are compatibility targets,
@@ -40,7 +40,7 @@ caches also require a fresh login after the update.
 ## Apply the update
 
 - Briefly stop application writes and exports.
-- Deploy the new code with its locked dependencies and PHP 8.5.12 or newer; retain the existing
+- Deploy the new code with its locked dependencies and PHP 8.5.13 or newer; retain the existing
   database connection, database volume, upload mount, URL prefix, and HTTPS settings.
 - Run `vendor/bin/doctrine-migrations migrate --no-interaction`. The existing six
   v1 migration versions are retained. Two new migrations add the nullable

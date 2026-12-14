@@ -1,21 +1,18 @@
-FROM php:8.5.12-apache@sha256:e25ab14ef2cfec3bab9dd66c6cf871691146f428fbd72241b1a2c38fcacf92f5
+FROM php:8.5.13-apache-trixie@sha256:256c25149bca6639f538ece3c5dda90684409227dec546b87ca174950569b8f1
+
+# Apply stable Debian fixes published since the pinned PHP image was built.
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends && \
+    apt-get install -y --no-install-recommends libzip-dev libzip5 unzip zip && \
+    docker-php-ext-install -j"$(nproc)" pdo_mysql zip && \
+    apt-get purge -y --auto-remove $PHPIZE_DEPS libc6-dev linux-libc-dev libzip-dev && \
+    rm -rf /var/lib/apt/lists/* && \
+    a2enmod rewrite
+
+ADD --checksum=sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de --chmod=755 https://getcomposer.org/download/2.11.4/composer.phar /usr/local/bin/composer
 
 # Keep dependency installation cached when application source changes.
 COPY --chown=www-data:www-data composer.json composer.lock /var/www/html/
-
-# Intall php extension and composer with docker-php-extension-installer and enable apache rewrite
-RUN curl -sSLf \
-    -o /usr/local/bin/install-php-extensions \
-    https://github.com/mlocati/docker-php-extension-installer/releases/download/2.12.3/install-php-extensions && \
-    echo '9c26dd516b8147235c4e924c52e2f076fb2b3f278f5457e88918518ebfee9e01  /usr/local/bin/install-php-extensions' | sha256sum -c - && \
-    chmod +x /usr/local/bin/install-php-extensions && \
-    install-php-extensions @composer json pdo openssl tokenizer mbstring ctype pcre session pdo_mysql zip dom && \
-    a2enmod rewrite
-
-# install zip package
-RUN apt-get update && apt-get install -y \
-    zip \
-    && rm -rf /var/lib/apt/lists/*
 
 # Change document root to /var/www/html/public
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
